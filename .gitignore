@@ -1,0 +1,37 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+
+# Models (large binary files, download via script)
+models/
+*.onnx
+*.pt
+*.caffemodel
+*.prototxt
+
+# Data (runtime files)
+data/
+*.db
+*.db-wal
+*.db-shm
+snapshots/
+recordings/
+
+# IDE
+.vscode/
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Env
+.venv/
+venv/
+env/

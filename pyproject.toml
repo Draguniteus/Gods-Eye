@@ -1,0 +1,69 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gods-eye"
+version = "3.0.0"
+description = "Multi-object detection, tracking, and anomaly analysis system for surveillance and sky monitoring"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Gods-Eye Contributors"},
+]
+keywords = ["computer-vision", "object-detection", "tracking", "surveillance", "yolo", "anomaly-detection"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Security",
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "opencv-python-headless>=4.8",
+    "kivy>=2.2",
+]
+
+[project.optional-dependencies]
+train = [
+    "ultralytics>=8.0",
+]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov>=4.0",
+]
+android = [
+    "plyer>=2.1",
+]
+
+[project.urls]
+"Homepage" = "https://github.com/Kruix-art/MINOS---SIGINT-UFO-Scanner"
+"Bug Tracker" = "https://github.com/Kruix-art/MINOS---SIGINT-UFO-Scanner/issues"
+
+[project.scripts]
+gods-eye = "gods_eye_app:main_cli"
+gods-eye-download = "download_models:main"
+gods-eye-train = "train_gods_eye:main"
+
+[tool.setuptools.packages.find]
+include = ["gods_eye*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+
+[tool.black]
+line-length = 100
+target-version = ["py310"]
+
+[tool.flake8]
+max-line-length = 100
+exclude = [".git", "__pycache__", "build", "dist"]
+extend-ignore = ["E203", "W503"]

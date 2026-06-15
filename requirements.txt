@@ -1,0 +1,6 @@
+numpy
+opencv-python-headless
+kivy
+
+# Training (optional, desktop only)
+# ultralytics
